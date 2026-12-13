@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Service — FixIt Bengaluru</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      padding-bottom: 72px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main>
+    <div class="container" id="booking-root">
+      <div class="page-header">
+        <span class="eyebrow">Schedule a visit</span>
+        <h1>Book your technician</h1>
+        <p>Choose your preferred date, two-hour arrival window and Bengaluru address.</p>
+      </div>
+
+      <div class="booking-grid">
+        <form class="surface-card" id="booking-form" novalidate>
+          <div id="booking-error" class="alert-box alert-error" hidden></div>
+
+          <div class="grid-2" style="gap:14px;">
+            <div class="form-group">
+              <label class="form-label" for="bk-date">Preferred date</label>
+              <input class="form-input" type="date" id="bk-date" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bk-slot">Time slot</label>
+              <select class="form-select" id="bk-slot" required>
+                <option value="8:00 AM – 10:00 AM">8:00 AM – 10:00 AM</option>
+                <option value="10:00 AM – 12:00 PM" selected>10:00 AM – 12:00 PM</option>
+                <option value="12:00 PM – 2:00 PM">12:00 PM – 2:00 PM</option>
+                <option value="2:00 PM – 4:00 PM">2:00 PM – 4:00 PM</option>
+                <option value="4:00 PM – 6:00 PM">4:00 PM – 6:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bk-area">Bengaluru area</label>
+            <select class="form-select" id="bk-area" required></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bk-address">Street address &amp; flat / house no.</label>
+            <input class="form-input" type="text" id="bk-address" required placeholder="e.g. Flat 302, 12th Main Road, Indiranagar">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bk-desc">What needs fixing?</label>
+            <textarea class="form-textarea" id="bk-desc" required placeholder="Describe the issue briefly so the technician brings the right tools and spares."></textarea>
+          </div>
+
+          <button type="submit" class="btn-pill" style="width:100%;">Confirm booking &rarr;</button>
+        </form>
+
+        <aside class="surface-card" id="booking-summary"></aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="../shared/navbar.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
